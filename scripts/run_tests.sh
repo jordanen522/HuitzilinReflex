@@ -29,4 +29,5 @@ exec python3 -m pytest \
   src/huitzilin_sim/test \
   src/huitzilin_perception/test \
   src/huitzilin_guard/test \
+  hardware/build_guide \
   -q "$@"

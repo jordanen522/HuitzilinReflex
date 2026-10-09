@@ -31,7 +31,7 @@ MATRIX="$(ros2 pkg prefix huitzilin_perception)/share/huitzilin_perception/confi
 # Buffered, that verdict can sit unflushed for longer than the gate waits.
 export RCUTILS_LOGGING_BUFFERED_STREAM=0
 
-echo "=== HuitzilinReflex Week 3 Regression ==="
+echo "=== HuitzilinReflex Detector Regression ==="
 echo "    Bag dir  : $BAG_DIR"
 echo "    Split    : $SPLIT"
 echo "    Output   : $OUTPUT"

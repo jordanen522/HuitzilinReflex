@@ -1,5 +1,5 @@
 """
-dodge_battery.py — HuitzilinReflex Week 4: closed-loop dodge battery + sweep.
+dodge_battery.py — HuitzilinReflex closed-loop dodge battery + sweep.
 
 Spawns gravity-compensated projectiles at the patrolling drone and scores
 each run against simulator ground truth:
@@ -21,7 +21,7 @@ headline number — report the envelope split by ball speed (CLAUDE.md).
 Sweep mode (-p sweep_config:=<yaml>) grids evasion-node parameters through
 the /evasion set_parameters service between battery passes.
 
-PREREQS (Dell only — live Gazebo depth): the full Week 4 stack is up and
+PREREQS (Dell only — live Gazebo depth): the full evasion stack is up and
 the drone is patrolling. See docs/dodge_battery_runbook.md.
 
 All run windows are timed in SIM time (use_sim_time:=true required).
@@ -1067,7 +1067,7 @@ class DodgeBatteryNode(Node):
         lines = [
             "",
             "═" * 72,
-            "  HuitzilinReflex Week 4 — Dodge Battery",
+            "  HuitzilinReflex — Dodge Battery",
             f"  Battery: {self._battery_f.name}   "
             f"Sweep: {Path(self._sweep_f).name if self._sweep_f else '—'}   "
             f"hit_radius: {self._hit_radius} m   window: {self._window_s} s",

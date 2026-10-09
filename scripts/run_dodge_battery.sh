@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Week 4 dodge battery / sweep — Dell only (live Gazebo depth required).
+# Dodge battery / sweep — Dell only (live Gazebo depth required).
 #
 # Prereqs (docs/dodge_battery_runbook.md): depth world + SITL up, drone flying
 # patrol under `ros2 launch huitzilin_perception evasion.launch.py

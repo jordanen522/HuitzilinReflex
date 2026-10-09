@@ -57,5 +57,6 @@ jobs:
             src/huitzilin_sim/test \
             src/huitzilin_perception/test \
             src/huitzilin_guard/test \
+            hardware/build_guide \
             --ignore=src/huitzilin_perception/test/test_evasion_params.py \
             --ignore=src/huitzilin_guard/test/test_guard_node.py

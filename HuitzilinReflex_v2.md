@@ -37,9 +37,9 @@ hardware; effort concentrates on the perception + evasion loop, de-risked in sim
 |---|---|---|
 | **Airframe** | GEPRC CineLog35 V2 HD, 3.5″ ducted, 6S, BNF ELRS 2.4 GHz | 142 mm wheelbase; GEPRC ELRS receiver pre-installed; 2 spare prop pairs |
 | **Propulsion** (stock) | SPEEDX2 2105.5 motors, HQProp D-T90 props | ~150–200 g payload overhead |
-| **Flight controller** (replacement, Wk5) | MicoAir H743 V2 AIO — STM32H743 + integrated 4-in-1 45 A AM32 ESC | Replaces stock GEP F722-45A (Betaflight-only, not an ArduPilot target). Same 25.5×25.5 mm mount and 45 A rating — like-for-like swap; integrated ESC = no separate ESC |
+| **Flight controller** (replacement) | MicoAir H743 V2 AIO — STM32H743 + integrated 4-in-1 45 A AM32 ESC | Replaces stock GEP F722-45A (Betaflight-only, not an ArduPilot target). Same 25.5×25.5 mm mount and 45 A rating — like-for-like swap; integrated ESC = no separate ESC |
 | **Companion computer** | Raspberry Pi 5 (4 GB) + Active Cooler + 64 GB microSD | ROS 2 + evasion node; depth arrives pre-computed |
-| **Bench power (Pi)** | Official 27 W USB-C PSU | Desk power through Week 5 bring-up; flight power is the Pololu BEC below |
+| **Bench power (Pi)** | Official 27 W USB-C PSU | Desk power through bench bring-up; flight power is the Pololu BEC below |
 | **Flight power (Pi)** | Pololu D24V50F5 5 V/5 A step-down | 6S → 5 V/5 A to Pi GPIO pins; see §4 |
 | **Depth sensor** | Luxonis OAK-D Lite + USB-C↔USB-A 3.1 Gen 2 cable | On-chip stereo depth over USB 3 (USB-2 cable would throttle it) |
 | **Flight battery** | CNHL 1300 mAh 130C 6S ×2 (XT60) | Matches recommended 1050–1300 mAh 6S |
@@ -52,7 +52,7 @@ hardware; effort concentrates on the perception + evasion loop, de-risked in sim
 - **LEDs:** BTF-Lighting WS2812B strip (5 V, 144 LED/m), driven from the Pi 5 SPI0 MOSI
   (GPIO 10) via `spidev` (`rpi_ws281x` does not support the Pi 5). Pi data line is 3.3 V
   vs the strip's ~5 V logic — add a 3.3→5 V level shifter (e.g. 74AHCT125).
-- **Siren:** Tokatuker 2–12 V piezo (120 dB @ 12 V), on a Pi GPIO through a transistor
+- **Siren:** Piezo buzzer / siren, 2–12 V (120 dB @ 12 V), on a Pi GPIO through a transistor
   circuit; toggled the moment a threat vector is computed.
 
 ---
@@ -75,7 +75,7 @@ Node graph, topics, rates, and the full contract table: `docs/architecture.md`.
 
 - **H743 required:** real-time ArduPilot control laws + high-rate pymavlink velocity
   commands need the H7 class; the stock F722 is Betaflight-only.
-- **FC swap = soldering job (Wk5):** 4 motors (3 wires each), battery leads, HD-VTX/camera
+- **FC swap = soldering job:** 4 motors (3 wires each), battery leads, HD-VTX/camera
   + ELRS receiver connections move to the MicoAir; same mount. Photograph stock wiring
   first; outsource to an FPV shop if fine-pitch soldering isn't comfortable.
 - **Control interface:** native `pymavlink` over USB/UART, no middleware agent.
@@ -99,7 +99,7 @@ Completed milestones:
 
 | Milestone | Landed |
 |---|---|
-| Procurement | Full BOM ordered (Appendix A); all Week-5 hardware in hand |
+| Procurement | Full BOM ordered (Appendix A); all bring-up hardware in hand |
 | Architecture, safety case, simulation environment | SITL, Gazebo and ROS 2 up; scripted arm, takeoff and hold via pymavlink |
 | ROS 2 to pymavlink bridge and patrol | Autonomous closed patrol loop with logged telemetry: 43 laps, mean 29.51 s. Airframe fidelity deferred |
 | Perception pipeline | Simulated OAK-D depth, synthetic scenarios, detection node, 17-bag labelled library and regression harness; held-out recall 100% |
@@ -151,13 +151,13 @@ enclosure and kill-switch discipline is what actually bounds evasion testing.
 | 3 | Raspberry Pi 5 Active Cooler | 1 | $13.50 | Adafruit |
 | 4 | SanDisk Extreme 64 GB microSD | 1 | $31.99 | Amazon |
 | 5 | Luxonis OAK-D Lite | 1 | $169.00 | Luxonis |
-| 6 | USB-C ↔ USB-A 3.1 Gen 2 cable (3 ft) | 1 | $5.99 | Amazon |
+| 6 | USB-C ↔ USB-A 3.1 Gen 2 cable (3 ft) — kept back, not in the build kit | 1 | $5.99 | Amazon |
 | 7 | CNHL 1300 mAh 130C 6S LiPo (2-pack, XT60) | 1 | $62.99 | Amazon |
 | 8 | ISDT 608AC balance charger | 1 | $59.99 | Amazon |
 | 9 | Zeee fireproof LiPo bag | 1 | $12.74 | Amazon |
 | 10 | BTF-Lighting WS2812B LED strip (5 V) | 1 | $16.99 | Amazon |
-| 11 | Tokatuker piezo siren (2–12 V) | 1 | $9.99 | Amazon |
-| 12 | Soldering iron kit (w/ multimeter) | 1 | $16.14 | Amazon |
+| 11 | Piezo buzzer / siren, 120 dB (2–12 V) | 1 | $9.99 | Amazon |
+| 12 | 60 W soldering iron kit (w/ multimeter) | 1 | $16.99 | Amazon |
 | 13 | Elegoo jumper-wire kit | 1 | $6.98 | Amazon |
 | 14 | MOGAOPI component kit (1390 pc) | 1 | $25.99 | Amazon |
 | 15 | Raspberry Pi 27 W USB-C PSU | 1 | $23.99 | Amazon |
@@ -166,7 +166,14 @@ enclosure and kill-switch discipline is what actually bounds evasion testing.
 | 18 | Pololu 5 V/5 A regulator (D24V50F5) | 1 | $37.99 | Amazon |
 | 19 | COMRUN M2.5 nylon standoff kit | 1 | $9.99 | Amazon |
 | 20 | Samsung 30Q 18650 cell | 2 | $13.98 | 18650 Battery Store |
-| | **Item subtotal (pre-tax/shipping)** | | **$1,149.21** | |
+| 21 | IMEASON 16 GB USB flash drive | 1 | $8.59 | Amazon |
+| 22 | Adafruit PCB coaster (freebie, unused) | 1 | $0.00 | Adafruit |
+| | **Item subtotal (pre-tax/shipping)** | | **$1,158.65** | |
+
+The build kit handed over is everything above except item 6: $1,152.66, the total the
+build guide prints (`hardware/build_guide/`, whose `bom.py` this table must match —
+`test_bom.py` checks it). The OAK-D still needs its own USB 3 cable; a USB 2 one
+throttles the depth stream.
 
 **Proposed BOM change, not purchased.** Replace the OAK-D Lite (item 5) with a stereo
 pair of e-con See3CAM_20CUG (AR0234 global shutter, mono, $89 each, 13.5 g each) on
@@ -178,4 +185,4 @@ variant and is the wrong part for this role. Reasoning and the sector cost:
 `docs/RESULTS.md` §4.1 and §5.
 
 *Prices as of June 2026. Not yet purchased: 3.3→5 V level shifter for the LED
-data line; DJI FPV goggles if manual FPV flight is desired in Week 8.*
+data line; DJI FPV goggles if manual FPV flight is wanted.*
