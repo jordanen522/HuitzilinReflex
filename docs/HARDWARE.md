@@ -172,7 +172,11 @@ differ. Record the **delivered** point-cloud rate and resolution. The detector's
 `min_track_updates` and the supervisor's `sensor_timeout_s` are timed against 15 Hz from sim,
 and a sensor is reach, sector and rate (`CLAUDE.md`), so this measurement decides what the
 real envelope is. Measure the camera mount against `docs/frames.md` and pass it as
-`camera_x:=` / `camera_z:=`.
+`camera_link_x:=` / `camera_link_y:=` / `camera_link_z:=` (metres, FLU from `base_link`),
+the same names the sim launches take. A tilted bracket goes in `camera_link_pitch:=`
+(radians, positive = nose-down). `cam_pitch`'s units and sign come from the driver's docs,
+not a run, so after setting a non-zero pitch confirm the rotation in the `tf2_echo` output
+above before trusting a centroid.
 
 **Stage 6 — full stack armed, props off.**
 

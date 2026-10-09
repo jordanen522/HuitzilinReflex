@@ -43,6 +43,10 @@ file. It is the **nominal** offset from the CAD mount, not a measured one, and h
 never been verified against a real airframe. The optical rotation is the standard
 REP-103 body→optical rotation and is not a tunable.
 
+`hardware.launch.py` takes the same three names and forwards them to depthai-ros,
+plus `camera_link_pitch` (radians, positive = nose-down) for a tilted mount. The sim
+cameras are level and have no pitch argument.
+
 ## TF Tree
 
 ```

@@ -98,8 +98,19 @@ def generate_launch_description():
                                   time.strftime("~/huitzilin_logs/telemetry_%Y%m%d_%H%M%S.csv")),
                               description="where telemetry_logger writes"),
         # Nominal mount from docs/frames.md, not yet measured on the airframe.
-        DeclareLaunchArgument("camera_x", default_value="0.10"),
-        DeclareLaunchArgument("camera_z", default_value="0.02"),
+        # Same names as the sim launches' camera_link_x/y/z, so one measured
+        # offset is passed the same way to both.
+        DeclareLaunchArgument("camera_link_x", default_value="0.10",
+                              description="mount offset forward of base_link, m"),
+        DeclareLaunchArgument("camera_link_y", default_value="0.0",
+                              description="mount offset left of base_link, m"),
+        DeclareLaunchArgument("camera_link_z", default_value="0.02",
+                              description="mount offset above base_link, m"),
+        # Hardware only: the sim cameras are level. Rotation about base_link +Y
+        # (REP-103), so positive tilts the camera nose-down.
+        DeclareLaunchArgument("camera_link_pitch", default_value="0.0",
+                              description="mount pitch, rad, positive = "
+                                          "nose-down"),
     ]
 
     flight = [
@@ -134,6 +145,8 @@ def generate_launch_description():
     # comes out on /oak/points, the topic the detector reads. The argument
     # names are depthai_ros_driver's camera.launch.py ones; confirm them with
     # `ros2 launch depthai_ros_driver camera.launch.py --show-args` on the Pi.
+    # cam_pitch especially: its units and sign are from the driver's docs, not
+    # a run, so check a non-zero pitch with tf2_echo (docs/HARDWARE.md stage 5).
     camera = [
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(PathJoinSubstitution(
@@ -144,8 +157,10 @@ def generate_launch_description():
                 "name": "oak",
                 "camera_model": "OAK-D-LITE",
                 "parent_frame": "base_link",
-                "cam_pos_x": LaunchConfiguration("camera_x"),
-                "cam_pos_z": LaunchConfiguration("camera_z"),
+                "cam_pos_x": LaunchConfiguration("camera_link_x"),
+                "cam_pos_y": LaunchConfiguration("camera_link_y"),
+                "cam_pos_z": LaunchConfiguration("camera_link_z"),
+                "cam_pitch": LaunchConfiguration("camera_link_pitch"),
                 "pointcloud.enable": "true",
             }.items()),
         Node(package="huitzilin_perception", executable="detector", name="detector",
