@@ -1,5 +1,7 @@
 # HuitzilinReflex
 
+Built by [Jordan Eng](https://jordaneng.xyz), a Computer Science & Systems student at the University of Washington.
+
 A 3.5″ ducted micro-quadrotor that patrols a fixed loop, signals with light and
 sound, and reflexively dodges thrown projectiles, using onboard depth sensing,
 trajectory prediction and automated flight control. The project simulates first and
